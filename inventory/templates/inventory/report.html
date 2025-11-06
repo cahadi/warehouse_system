@@ -1,0 +1,34 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Отчет по складу{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Отчет по складу</h1>
+<a class="btn btn-info mb-3" href="{% url 'product_list' %}">К списку товаров</a>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <table class="table table-hover table-striped mb-0">
+      <thead class="table-primary">
+        <tr>
+          <th>Товар</th>
+          <th>Остаток</th>
+          <th>Общий приход</th>
+          <th>Общие поставки</th>
+          <th>Общий расход</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in report_data %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.stock }}</td>
+          <td>{{ item.total_incoming }}</td>
+          <td>{{ item.total_supply }}</td>
+          <td>{{ item.total_outgoing }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

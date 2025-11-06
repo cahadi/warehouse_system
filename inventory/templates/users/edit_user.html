@@ -1,0 +1,13 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Редактировать пользователя{% endblock %}
+
+{% block content %}
+<h2>Редактировать пользователя: {{ user.username }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="role" value="{{ user.profile.role }}" />
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+</form>
+{% endblock %}

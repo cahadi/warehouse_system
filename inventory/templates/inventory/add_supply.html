@@ -1,0 +1,19 @@
+{% extends 'inventory/base.html' %}
+
+{% block title %}Добавить поставку{% endblock %}
+
+{% block content %}
+<div class="card border-primary shadow-sm">
+  <div class="card-header bg-primary text-white">
+    <h2 class="mb-0">Поставка для {{ product.name }}</h2>
+  </div>
+  <div class="card-body">
+    <form method="post" class="mb-3">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-success w-100">Добавить поставку</button>
+    </form>
+    <a href="{% url 'product_list' %}" class="btn btn-outline-primary mt-3 w-100">Назад к списку товаров</a>
+  </div>
+</div>
+{% endblock %}
